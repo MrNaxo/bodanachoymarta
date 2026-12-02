@@ -124,7 +124,9 @@
         <section class="section story-section">
             <div class="container text-center max-w-editorial fade-up">
                 <p class="story-large-text">
-                    ¡Ya casi está aqui! El día de nuestra boda es una celebración del <em>amor, de la familia y del camino</em> que hemos construido juntos. Rodeados de amigos y de momentos entrañables, estamos deseando compartir esta ocasión tan especial con vosotros, creando recuerdos que durarán toda la vida.
+                    ¡Ya casi está aqui nuestro gran día!<br>
+                    El día de nuestra boda es una celebración del <em>amor, de la familia y del camino</em> que hemos construido juntos. <br>
+                    Estamos deseando compartir esta ocasión tan especial con vosotros, creando recuerdos que durarán toda la vida.
                 </p>
             </div>
         </section>
@@ -136,6 +138,13 @@
                     <source src="assets/images/video_boda.mp4" type="video/mp4">
                     Vaya! Tu navegador no soporta reproducción de vídeo, pídenoslo por whatsapp, te va a encantar.
                 </video>
+
+                <button type="button" class="video-fullscreen-btn" id="openVideoFullscreen" aria-label="Ver vídeo en pantalla completa con sonido">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                    </svg>
+                    <span>Ver vídeo</span>
+                </button>
             </div>
         </div>
 
@@ -194,31 +203,40 @@
             <!-- Columna Derecha: Lista de Eventos -->
             <div class="timeline-events-list">
                 <div class="timeline-row fade-up">
-                    <div class="event-time">19:30 PM</div>
+                    <div class="event-time">19:00 PM</div>
                     <div class="event-details">
                         <h3 class="event-title">Recepción inicial</h3>
-                        <p class="event-desc">Los invitados llegan y se acomodan antes de que comience la ceremonia. Tómate un momento para saludar, conocer algunos invitados, refrescarte con una limonada para combatir el calor, buscar tu asiento y compartir cotilleos sobre cómo iremos vestidos mientras nos preparamos para los momentos más significativos del día.</p>
+                        <p class="event-desc">Tómate un momento para saludar, conocer a nuestros amigos y familias, refrescarte con una limonada para combatir el calor. Por favor, ¡llegad lo más puntuales posibles!</p>
+                    </div>
+                </div>
+
+                <div class="timeline-row fade-up">
+                    <div class="event-time">19:30 PM</div>
+                    <div class="event-details">
+                        <h3 class="event-title">¡Sí, quiero!</h3>
+                        <p class="event-desc">La ceremonia en la que intercambiamos votos y promesas para una vida juntos. Podéis llorar todo lo que queráis.</p>
                     </div>
                 </div>
 
                 <div class="timeline-row fade-up">
                     <div class="event-time">20:30 PM</div>
                     <div class="event-details">
-                        <h3 class="event-title">¡Sí, quiero!</h3>
-                        <p class="event-desc">La ceremonia en la que intercambiamos votos y promesas para una vida juntos. Rodeados de familiares y amigos, este es el corazón de nuestra celebración. Podéis llorar todo lo que queráis.</p>
+                        <h3 class="event-title">Cocktail y cena en mesa</h3>
+                        <p class="event-desc">Hora de comer. Comenzaremos con un cocktail de pie en torno a algunas mesas, durante un par de horas. Es el momento perfecto para darnos la enhorabuena antes de que lleves un par de copas de más.</p>
                     </div>
                 </div>
 
                 <div class="timeline-row fade-up">
-                    <div class="event-time">21:30 PM</div>
+                    <div class="event-time">22:30 PM</div>
                     <div class="event-details">
                         <h3 class="event-title">Cocktail y cena en mesa</h3>
-                        <p class="event-desc">Hora de comer. Comenzaremos con un cocktail de pie en torno a algunas mesas, durante un par de horas. Es el momento perfecto de conocer gente nueva, saludar a las familias, darnos la enhorabuena antes de que lleves un par de copas de más y disfrutar de una selección de más de 40 entrantes. <br> Tras esto, tendremos un plato principal en mesa para aquellos que se hayan quedado con hambre, con asientos asignados en mesas adaptadas para haceros sentir lo más cómodos posible.</p>
+                        <p class="event-desc">Un plato principal en mesa para aquellos que se hayan quedado con hambre, con asientos asignados en mesas adaptadas para haceros sentir lo más cómodos posible.</p>
                     </div>
                 </div>
 
+
                 <div class="timeline-row fade-up">
-                    <div class="event-time">23:30 PM</div>
+                    <div class="event-time">23:00 PM</div>
                     <div class="event-details">
                         <h3 class="event-title">Hora de celebrar</h3>
                         <p class="event-desc">El momento de la noche que todos esperan: barra libre, música y fiesta hasta que el cuerpo aguante. Os tenemos una sorpresa preparada además del DJ.¡Preparaos para cantar y bailar!.</p>
@@ -229,7 +247,7 @@
                     <div class="event-time">2:00 PM</div>
                     <div class="event-details">
                         <h3 class="event-title">Recena</h3>
-                        <p class="event-desc">Porque ya sabemos que pasa combinando baile y copas, y no queremos que nadie desmaye antes de tiempo, ¡Bocadillos y snacks para recargar las ganas de perreo!.</p>
+                        <p class="event-desc">Porque ya sabemos que pasa combinando baile y copas, y no queremos que nadie desmaye antes de tiempo, ¡Hamburguesas y perritos para recargar las ganas de perreo!</p>
                     </div>
                 </div>
             </div>
@@ -256,7 +274,7 @@
         </div>
     </article>
 
-    <!-- 4. BLOQUES CON STICKY STACKING EFFECT (PISÁNDOSE UNO SOBRE OTRO CON POSITION STICKY Y Z-INDEX) (IMAGEN 4) -->
+    <!-- 4. BLOQUES STICKY STACKING -->
     <section id="details" class="section sticky-stacking-container">
         <div class="container">
             
@@ -291,7 +309,7 @@
                     <a target="blank" href="https://www.google.com/maps/d/edit?mid=13Ut_StM2hEO58bhyrd2pbNIZSGBgRPk&usp=sharing" class="feature-card-link">Información detallada</a>
                 </div>
                 <div class="feature-card-image-wrapper">
-                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80" alt="Travel and Hotel Accommodations">
+                    <img src="assets/images/hotels.jpg" alt="Travel and Hotel Accommodations">
                 </div>
             </div>
 
@@ -302,7 +320,7 @@
                         <h2 class="feature-card-title">Cocktail y cena</h2>
                         <p class="feature-card-text"></p>
                     </div>
-                    <a href="#about-menu" class="feature-card-link">Información sobre alérgenos</a>
+                    <a href="#about-menu" class="feature-card-link">Ver el menú completo</a>
                 </div>
                 <div class="feature-card-image-wrapper">
                     <span class="corner-badge">Avísanos si tienes intolerancias/alergias</span>
@@ -327,10 +345,9 @@
                 </div>
             </div>
 
-            <!-- Acordeón FAQ Exacto -->
+            <!-- FAQs -->
             <div class="faq-accordion-exact">
                 
-                <!-- Pre-expansión 01 acordeón según la imagen 5 -->
                 <details class="faq-row-exact" open>
                     <summary class="faq-summary">
                         <span class="faq-num">01</span>
@@ -356,22 +373,11 @@
                 <details class="faq-row-exact">
                     <summary class="faq-summary">
                         <span class="faq-num">03</span>
-                        <span class="faq-q-text">¿Cuál es el código de vestimenta?</span>
-                        <span class="faq-toggle-icon">+</span>
-                    </summary>
-                    <div class="faq-ans-body">
-                        <p>Esto tenemos que acordarlo bien bien para todos los invitados, estilo formal o informal, dando detalles.</p>
-                    </div>
-                </details>
-
-                <details class="faq-row-exact">
-                    <summary class="faq-summary">
-                        <span class="faq-num">04</span>
                         <span class="faq-q-text">¿Hay opción vegetariana en el cocktail y en el menú?</span>
                         <span class="faq-toggle-icon">+</span>
                     </summary>
                     <div class="faq-ans-body">
-                        <p>No sé si llevamos alguien vegetariano a la boda, tendremos que preguntar y ponerlo</p>
+                        <p>¡Claro que sí! pero para ello, nos tenéis que avisar lo antes posible para que el catering lo tenga todo preparado.</p>
                     </div>
                 </details>
 
@@ -379,6 +385,231 @@
 
         </div>
     </section>
+
+<!-- Popup Menu -->
+<div id="about-menu" class="wdg-menu-overlay" role="dialog" aria-modal="true" aria-labelledby="wdg-menu-title" aria-hidden="true">
+    <div class="wdg-menu-modal">
+        
+        <!-- Botón de cierre -->
+        <button type="button" class="wdg-menu-close" aria-label="Cerrar menú">&times;</button>
+
+        <!-- Cabecera de la carta -->
+        <header class="wdg-menu-header">
+            <span class="wdg-menu-kicker">Menú</span>
+            <h2 id="wdg-menu-title" class="wdg-menu-title">Cocktail, cena y bebidas</h2>
+            <div class="wdg-menu-divider"></div>
+        </header>
+
+        <!-- Filtro interactivo de alérgenos (estilo barra limpia) -->
+        <div class="wdg-allergen-filter-bar">
+            <span class="wdg-filter-label">Filtra por alergia o intolerancia:</span>
+            <div class="wdg-filter-pills" id="wdgFilterPills">
+                <button type="button" class="wdg-pill" data-allergen="gluten">Gluten</button>
+                <button type="button" class="wdg-pill" data-allergen="crustaceos">Crustáceos y moluscos</button>
+                <button type="button" class="wdg-pill" data-allergen="huevo">Huevo</button>
+                <button type="button" class="wdg-pill" data-allergen="pescado">Pescado</button>
+                <button type="button" class="wdg-pill" data-allergen="cacahuetes">Frutos secos</button>
+                <button type="button" class="wdg-pill" data-allergen="soja">Soja</button>
+                <button type="button" class="wdg-pill" data-allergen="lacteos">Lactosa</button>
+                <button type="button" class="wdg-pill" data-allergen="sulfitos">Sulfitos</button>
+                <button type="button" class="wdg-pill wdg-pill-clear" id="wdgClearFilter" hidden>Limpiar</button>
+            </div>
+        </div>
+
+        <!-- Cuerpo de la carta -->
+        <div class="wdg-menu-body">
+
+            <!-- Cocktail inicial -->
+            <section class="wdg-menu-section">
+                <h3 class="wdg-section-heading">I. Cocktail de Bienvenida</h3>
+                
+                <div class="wdg-dish-item" data-allergens="gluten,soja,pescado,lacteos,huevo,sulfitos,crustaceos">
+                    <div class="wdg-dish-info">
+                        <h4 class="wdg-dish-name">Ensaladilla rusa con espuma de kimchi</h4>
+                        <p class="wdg-dish-desc">Servido en pequeñas tazas individuales, con cebollino como aderezo decorativo.</p>
+                    </div>
+                    <div class="wdg-dish-allergens"></div>
+                </div>
+
+                <div class="wdg-dish-item" data-allergens="gluten,huevo,lacteos">
+                    <div class="wdg-dish-info">
+                        <h4 class="wdg-dish-name">Croqueta cremosa de jamón ibérico de bellota</h4>
+                        <p class="wdg-dish-desc">Bechamel infusionada durante horas con velo de panceta ibérica curada.</p>
+                    </div>
+                    <div class="wdg-dish-allergens"></div>
+                </div>
+
+                <div class="wdg-dish-item" data-allergens="gluten,huevo,lacteos">
+                    <div class="wdg-dish-info">
+                        <h4 class="wdg-dish-name">Croqueta de rabo de toro</h4>
+                        <p class="wdg-dish-desc">Bechamel infusionada durante horas con estofado de rabo de vacuno con verduras y vino tinto.</p>
+                    </div>
+                    <div class="wdg-dish-allergens"></div>
+                </div>
+
+                <div class="wdg-dish-item" data-allergens="gluten,soja,crustaceos,moluscos,sulfitos">
+                    <div class="wdg-dish-info">
+                        <h4 class="wdg-dish-name">Tartar de salchichón de Málaga y aguacate a la brasa con huevo</h4>
+                        <p class="wdg-dish-desc">Servido sobre croissant de brioche, aliñado con lima, aceite de oliva virgen extra y toque cítrico.</p>
+                    </div>
+                    <div class="wdg-dish-allergens"></div>
+                </div>
+
+                <div class="wdg-dish-item" data-allergens="gluten,huevo">
+                    <div class="wdg-dish-info">
+                        <h4 class="wdg-dish-name">Salmorejo malagueño con huevo y jamón ibérico de bellota</h4>
+                        <p class="wdg-dish-desc">Textura sedosa servida en un clásico mortero andaluz con cebollino como aderezo.</p>
+                    </div>
+                    <div class="wdg-dish-allergens"></div>
+                </div>
+
+                <div class="wdg-dish-item" data-allergens="gluten,lacteos,frutos-cascara,huevo,sulfitos,soja">
+                    <div class="wdg-dish-info">
+                        <h4 class="wdg-dish-name">Milhoja de manzana con queso de cabra caramelizado</h4>
+                        <p class="wdg-dish-desc">Servido en tartaletas con base de morcilla ibérica.</p>
+                    </div>
+                    <div class="wdg-dish-allergens"></div>
+                </div>
+
+                <div class="wdg-dish-item" data-allergens="gluten,lacteos,frutos-cascara,huevo,sulfitos,soja">
+                    <div class="wdg-dish-info">
+                        <h4 class="wdg-dish-name">"Chupachup" de queso a las finas hierbas</h4>
+                        <p class="wdg-dish-desc">Aderezado con salsa dulce y servido sobre grisine salado.</p>
+                    </div>
+                    <div class="wdg-dish-allergens"></div>
+                </div>
+
+                <div class="wdg-dish-item" data-allergens="gluten, huevo, lactosa, cacahuetes, soja">
+                    <div class="wdg-dish-info">
+                        <h4 class="wdg-dish-name">Macarons de Foie</h4>
+                        <p class="wdg-dish-desc">Realizados en distintos colores y rellenos de ganache de Foie.</p>
+                    </div>
+                    <div class="wdg-dish-allergens"></div>
+                </div>
+
+                <div class="wdg-dish-item" data-allergens="gluten, huevo, lactosa">
+                    <div class="wdg-dish-info">
+                        <h4 class="wdg-dish-name">Colmena de queso fresco y membrillo</h4>
+                        <p class="wdg-dish-desc">Gofre dulce con carne de membrillo y queso suave decorado con cebollino.</p>
+                    </div>
+                    <div class="wdg-dish-allergens"></div>
+                </div>
+
+                <div class="wdg-dish-item" data-allergens="gluten, huevo, lactosa, cacahuetes, soja">
+                    <div class="wdg-dish-info">
+                        <h4 class="wdg-dish-name">Cucuruchos de Mousse de perdiz</h4>
+                        <p class="wdg-dish-desc">Neutros, de espinacas o de carbón activo, rellenos de paté de perdiz y queso crema.</p>
+                    </div>
+                    <div class="wdg-dish-allergens"></div>
+                </div>
+
+                <div class="wdg-dish-item" data-allergens="gluten, huevo, lactosa, soja, crustaceos">
+                    <div class="wdg-dish-info">
+                        <h4 class="wdg-dish-name">Tortilla de gamba cristal</h4>
+                        <p class="wdg-dish-desc">Envueltas en alga wakame con ali-oli casero como acompañamiento.</p>
+                    </div>
+                    <div class="wdg-dish-allergens"></div>
+                </div>
+
+                <div class="wdg-dish-item" data-allergens="lactosa">
+                    <div class="wdg-dish-info">
+                        <h4 class="wdg-dish-name">Piruleta de queso Camembert rebozada en panko</h4>
+                        <p class="wdg-dish-desc">Con salsa de arándanos como acompañamiento.</p>
+                    </div>
+                    <div class="wdg-dish-allergens"></div>
+                </div>
+
+                <div class="wdg-dish-item" data-allergens="gluten, huevo, lactosa, soja, sulfitos">
+                    <div class="wdg-dish-info">
+                        <h4 class="wdg-dish-name">Tortillitas de patata con cebolla</h4>
+                        <p class="wdg-dish-desc">Cremosa por dentro, con mayonesa kimchi como acompañamiento.</p>
+                    </div>
+                    <div class="wdg-dish-allergens"></div>
+                </div>
+
+                <div class="wdg-dish-item" data-allergens="gluten, lactosa, soja, sulfitos">
+                    <div class="wdg-dish-info">
+                        <h4 class="wdg-dish-name">Brioche de carne deshilachada</h4>
+                        <p class="wdg-dish-desc">Carne de cerdo cocinada a fuego lento durante horas sobre pan brioche recién horneado con mayonesa de trufa como acompañamiento.</p>
+                    </div>
+                    <div class="wdg-dish-allergens"></div>
+                </div>
+
+                <div class="wdg-dish-item" data-allergens="gluten, huevo, lactosa, soja, sulfitos, cacahuetes, huevo">
+                    <div class="wdg-dish-info">
+                        <h4 class="wdg-dish-name">Triángulos de pastela de pollo</h4>
+                        <p class="wdg-dish-desc">Rellenos de carne de pollo, cebolla y almendras y una mezcla de especias, decorada con azúcar glas y canela.</p>
+                    </div>
+                    <div class="wdg-dish-allergens"></div>
+                </div>
+
+                <div class="wdg-dish-item" data-allergens="gluten, soja">
+                    <div class="wdg-dish-info">
+                        <h4 class="wdg-dish-name">Bastones de pollo teriyaki</h4>
+                        <p class="wdg-dish-desc">Dorado a la sartén y glaseado con una salsa elaborada a base de soja, mirin, sake y azúcar.</p>
+                    </div>
+                    <div class="wdg-dish-allergens"></div>
+                </div>
+
+            </section>
+
+            <!-- En mesa -->
+            <section class="wdg-menu-section">
+                <h3 class="wdg-section-heading">II. En la Mesa</h3>
+
+                <div class="wdg-dish-item" data-allergens="lacteos">
+                    <div class="wdg-dish-info">
+                        <span class="wdg-course-tag">Entrante</span>
+                        <h4 class="wdg-dish-name">Sorbete de piña colada</h4>
+                        <p class="wdg-dish-desc">Fresco y sin alcohol, perfecto para limpiar y refrescar el paladar.</p>
+                    </div>
+                    <div class="wdg-dish-allergens"></div>
+                </div>
+
+                <div class="wdg-dish-item" data-allergens="lacteos,sulfitos">
+                    <div class="wdg-dish-info">
+                        <span class="wdg-course-tag">Principal</span>
+                        <h4 class="wdg-dish-name">Solomillo de ternera a la brasa, cremoso de patata y salsa de trufa</h4>
+                        <p class="wdg-dish-desc">Cocinado al punto con reducción de vino tinto.</p>
+                    </div>
+                    <div class="wdg-dish-allergens"></div>
+                </div>
+
+                <div class="wdg-dish-item" data-allergens="gluten,huevo,lacteos,frutos-cascara">
+                    <div class="wdg-dish-info">
+                        <span class="wdg-course-tag">Postre</span>
+                        <h4 class="wdg-dish-name">Brownie de chocolate 70%, avellana tostada y helado de vainilla</h4>
+                        <p class="wdg-dish-desc">Corazón templado de cacao con praliné y vainilla Bourbon, decorado con algodón de azúcar.</p>
+                    </div>
+                    <div class="wdg-dish-allergens"></div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 3: BODEGA -->
+            <section class="wdg-menu-section wdg-menu-wine">
+                <h3 class="wdg-section-heading">III. Bodega</h3>
+                <div class="wdg-dish-item" data-allergens="sulfitos">
+                    <div class="wdg-dish-info">
+                        <h4 class="wdg-dish-name">Maridaje seleccionado &bull; Blanco D.O. Rueda "Celeste", Tinto D.O Ribera del Duero "Celeste", Espumoso rosado frizzante y Blanco sin alcohol</h4>
+                        <p class="wdg-dish-desc">Aguas minerales, refrescos, cervezas, café e infusiones.</p>
+                    </div>
+                    <div class="wdg-dish-allergens"></div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Leyenda inferior de los 14 alérgenos (estética Dani García) -->
+        <footer class="wdg-menu-footer">
+            <p class="wdg-legend-title">Guía de Alérgenos</p>
+            <div class="wdg-legend-grid" id="wdgLegendGrid"></div>
+            <p class="wdg-footer-note">
+                El menú vegetariano se confirmará en el evento, así como el infantil. Si tienes cualquier alergia o intolerancia, ¡indícalo al confirmar tu asistencia por favor!.
+            </p>
+        </footer>
+
+    </div>
+</div>
 
 <footer class="wedding-footer">
     <div class="footer-bg-image">
@@ -401,6 +632,10 @@
                 <span class="credit-name">Maria José (la super madre de Nacho)</span>
             </div>
             <div class="credit-group">
+                <span class="credit-role">Invitaciones, papelería y rotulación</span>
+                <span class="credit-name">Trama studio (os queremos Paula y Noe <3)</span>
+            </div>
+            <div class="credit-group">
                 <span class="credit-role">Catering</span>
                 <span class="credit-name">Fernando Catering</span>
             </div>
@@ -410,7 +645,7 @@
             </div>
             <div class="credit-group">
                 <span class="credit-role">Fotografía</span>
-                <span class="credit-name">Azul invisible</span>
+                <span class="credit-name">Sara Sedeño</span>
             </div>
         </div>
 
