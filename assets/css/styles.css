@@ -1,6 +1,6 @@
 @font-face {
   font-family: 'Washington';
-  src: url('../fonts/washington.woff2') format('woff2');
+  src: url('../fonts/Washington.woff2') format('woff2');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -1092,6 +1092,7 @@ nav.navbar {
 }
 
 .video-frame {
+    position: relative;
     width: 100%;
     height: 550px;
     border-radius: 8px;
@@ -1104,6 +1105,50 @@ nav.navbar {
     height: 100%;
     object-fit: cover;
     display: block;
+}
+
+.video-fullscreen-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: rgba(255, 255, 255, 0.92);
+    color: var(--text-dark, #2b2825);
+    border: 1px solid rgba(43, 40, 37, 0.12);
+    border-radius: 40px;
+    padding: 14px 26px;
+    font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.video-fullscreen-btn:hover {
+    background-color: #ffffff;
+    transform: translate(-50%, -50%) scale(1.05);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.3);
+}
+
+.video-fullscreen-btn svg {
+    width: 15px;
+    height: 15px;
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
+.video-frame video:fullscreen + .video-fullscreen-btn,
+.video-frame video:-webkit-full-screen + .video-fullscreen-btn {
+    display: none;
 }
 
 /* Contenedor general de la sección en cruz */
@@ -1409,9 +1454,7 @@ details[open] .faq-toggle-icon {
 }
 
 .faq-ans-body {
-    display: grid;
-    grid-template-columns: 200px 1fr 40px;
-    padding-top: 16px;
+    display: flex;
 }
 
 .faq-ans-body p {
@@ -1542,6 +1585,428 @@ details[open] .faq-toggle-icon {
     margin: 0;
 }
 
+/* Popup Menu*/
+
+.wdg-menu-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10050;
+    background-color: rgba(43, 40, 37, 0.65);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 50px!important;
+    padding: 24px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+    text-align: left;
+}
+
+.wdg-menu-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.wdg-menu-modal {
+    position: relative;
+    width: 100%;
+    max-width: 820px;
+    max-height: 80vh;
+    overflow-y: auto;
+    background-color: white;
+    background-size: 380px;
+    background-repeat: repeat;
+    color: var(--text-dark, #2b2825);
+    border: 1px solid rgba(43, 40, 37, 0.14);
+    border-radius: 8px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.28);
+    padding: 56px 52px 44px;
+    transform: translateY(18px) scale(0.985);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wdg-menu-overlay.is-open .wdg-menu-modal {
+    transform: translateY(0) scale(1);
+}
+
+/* Scrollbar minimalista */
+.wdg-menu-modal::-webkit-scrollbar {
+    width: 6px;
+}
+.wdg-menu-modal::-webkit-scrollbar-track {
+    background: transparent;
+}
+.wdg-menu-modal::-webkit-scrollbar-thumb {
+    background: rgba(43, 40, 37, 0.2);
+    border-radius: 3px;
+}
+
+/* Botón cerrar */
+.wdg-menu-close {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    width: 40px;
+    height: 40px;
+    background: #ffffff;
+    border: 1px solid rgba(43, 40, 37, 0.12);
+    border-radius: 50%;
+    font-family: var(--font-cormorant, 'Cormorant Garamond', serif);
+    font-size: 1.75rem;
+    line-height: 1;
+    color: #3b5238;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.wdg-menu-close:hover {
+    background-color: #3b5238;
+    color: #ffffff;
+    transform: rotate(90deg);
+}
+
+/* Cabecera del menú */
+.wdg-menu-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.wdg-menu-kicker {
+    display: inline-block;
+    font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #3b5238;
+    margin-bottom: 8px;
+}
+
+.wdg-menu-title {
+    font-family: 'Luvée', var(--font-serif, 'Playfair Display', serif);
+    font-size: 3.1rem;
+    font-weight: 500;
+    line-height: 1.05;
+    color: var(--text-primary, #111111);
+    margin-bottom: 10px;
+}
+
+.wdg-menu-subtitle {
+    font-family: var(--font-cormorant, 'Cormorant Garamond', serif);
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--text-muted, #6e6862);
+}
+
+.wdg-menu-divider {
+    width: 64px;
+    height: 1px;
+    background-color: #3b5238;
+    margin: 22px auto 0;
+    opacity: 0.5;
+}
+
+/* Barra de filtro interactivo */
+.wdg-allergen-filter-bar {
+    background-color: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(43, 40, 37, 0.08);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 34px;
+    text-align: center;
+}
+
+.wdg-filter-label {
+    display: block;
+    font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-muted, #6e6862);
+    margin-bottom: 10px;
+}
+
+.wdg-filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+}
+
+.wdg-pill {
+    background: #ffffff;
+    border: 1px solid rgba(43, 40, 37, 0.16);
+    border-radius: 20px;
+    padding: 4px 11px;
+    font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--text-dark, #2b2825);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.wdg-pill:hover {
+    border-color: #3b5238;
+}
+
+.wdg-pill.is-active {
+    background-color: #3b5238;
+    border-color: #3b5238;
+    color: #ffffff;
+}
+
+.wdg-pill-clear {
+    background-color: #9fb7a7;
+    border-color: #9fb7a7;
+    color: #111111;
+    font-weight: 600;
+}
+
+/* Secciones y platos */
+.wdg-menu-section {
+    margin-bottom: 34px;
+}
+
+.wdg-section-heading {
+    font-family: 'Luvée', var(--font-serif, 'Playfair Display', serif);
+    font-size: 1.85rem;
+    font-weight: 500;
+    color: #3b5238;
+    border-bottom: 1px solid rgba(43, 40, 37, 0.12);
+    padding-bottom: 8px;
+    margin-bottom: 18px;
+}
+
+.wdg-dish-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 12px 0;
+    border-bottom: 1px dashed rgba(43, 40, 37, 0.1);
+    transition: opacity 0.25s ease, background-color 0.25s ease;
+}
+
+.wdg-dish-item:last-child {
+    border-bottom: none;
+}
+
+/* Estado cuando se filtra por alergia */
+.wdg-dish-item.is-dimmed {
+    opacity: 0.28;
+}
+
+.wdg-dish-item.is-alert {
+    background-color: rgba(230, 169, 107, 0.18);
+    border-radius: 6px;
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+.wdg-dish-info {
+    flex: 1;
+}
+
+.wdg-course-tag {
+    display: inline-block;
+    font-family: Montserrat, sans-serif;
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #3b5238;
+    background-color: #e0efe5;
+    padding: 2px 8px;
+    border-radius: 100px;
+    margin-bottom: 5px;
+}
+
+.wdg-dish-name {
+    font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+    font-size: 1.02rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--text-primary, #111111);
+    margin-bottom: 3px;
+}
+
+.wdg-dish-desc {
+    font-family: Montserrat, sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: var(--text-muted, #6e6862);
+}
+
+/* Contenedor de iconos de alérgenos a la derecha del plato (Estilo Dani García) */
+.wdg-dish-allergens {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    padding-top: 2px;
+}
+
+.wdg-allergen-badge {
+    position: relative;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(43, 40, 37, 0.28);
+    background-color: #ffffff;
+    color: var(--text-dark, #2b2825);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: default;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.wdg-allergen-badge svg {
+    width: 15px;
+    height: 15px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.wdg-allergen-badge:hover {
+    border-color: #3b5238;
+    background-color: #3b5238;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* Tooltip elegante al pasar el ratón */
+.wdg-allergen-badge::after {
+    content: attr(data-label);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #2b2825;
+    color: #ffffff;
+    font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+    padding: 4px 8px;
+    border-radius: 4px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 20;
+}
+
+.wdg-allergen-badge:hover::after {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Pie del popup: Leyenda de los 14 alérgenos */
+.wdg-menu-footer {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(43, 40, 37, 0.15);
+}
+
+.wdg-legend-title {
+    font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-muted, #6e6862);
+    text-align: center;
+    margin-bottom: 14px;
+}
+
+.wdg-legend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 8px 12px;
+    margin-bottom: 18px;
+}
+
+.wdg-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.75rem;
+    color: var(--text-dark, #2b2825);
+}
+
+.wdg-legend-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid rgba(43, 40, 37, 0.25);
+    background-color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.wdg-legend-icon svg {
+    width: 12px;
+    height: 12px;
+    stroke: #2b2825;
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.wdg-footer-note {
+    text-align: center;
+    font-family: var(--font-cormorant, 'Cormorant Garamond', serif);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--text-muted, #6e6862);
+}
+
+/* Responsive móvil */
+@media (max-width: 680px) {
+    .wdg-menu-overlay {
+        padding: 12px;
+        padding-top: 90px !important
+    }
+    .wdg-menu-modal {
+        padding: 44px 20px 30px;
+        max-height: 85vh;
+    }
+    .wdg-menu-title {
+        font-size: 2.35rem;
+    }
+    .wdg-dish-item {
+        flex-direction: column;
+        gap: 8px;
+    }
+    .wdg-dish-allergens {
+        justify-content: flex-start;
+    }
+    .wdg-legend-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
 /* Responsivo para móviles */
 @media (max-width: 768px) {
     .footer-content-overlay {
@@ -1629,9 +2094,6 @@ details[open] .faq-toggle-icon {
     }
     .faq-q-text {
         font-size: 1.1rem;
-    }
-    .faq-ans-body {
-        grid-template-columns: 50px 1fr;
     }
     .story-large-text {
         font-size: 1.5rem;
@@ -1756,6 +2218,12 @@ details[open] .faq-toggle-icon {
     .btn-rsvp-center {
         padding: 12px 28px !important;
         font-size: 0.85rem !important;
+    }
+
+    .video-fullscreen-btn {
+        z-index:20;
+        padding: 12px 20px;
+        font-size: 0.78rem;
     }
 }
 
